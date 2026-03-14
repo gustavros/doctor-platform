@@ -34,12 +34,12 @@ export function AtendimentoWizard() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <div className="max-w-3xl mx-auto px-4 py-8">
+      <div className="max-w-3xl mx-auto px-3 py-4 sm:px-4 sm:py-8">
 
         {/* Patient info header */}
-        <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-5 mb-6">
+        <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-4 sm:p-5 mb-6">
           <div className="flex items-center gap-4">
-            <Avatar className="w-14 h-14">
+            <Avatar className="w-12 h-12 sm:w-14 sm:h-14">
               <AvatarImage src={paciente?.foto} alt={paciente?.nome} />
               <AvatarFallback className="text-base font-semibold" style={{ backgroundColor: '#e0e7ef', color: '#1e3a5f' }}>
                 {getInitials(paciente?.nome)}
@@ -78,7 +78,7 @@ export function AtendimentoWizard() {
           </div>
 
           {/* Step content */}
-          <div className="p-6">
+          <div className="p-4 sm:p-6">
             {step === 1 && (
               <Step1TipoAtendimento
                 formState={formState}

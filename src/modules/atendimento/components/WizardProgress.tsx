@@ -14,7 +14,7 @@ const steps = [
 
 export function WizardProgress({ currentStep }: WizardProgressProps) {
   return (
-    <div className="flex items-center justify-center w-full px-4 py-6">
+    <div className="flex items-center justify-between px-4 py-4 sm:px-6">
       {steps.map((step, index) => {
         const isCompleted = currentStep > step.number
         const isActive = currentStep === step.number
@@ -24,7 +24,7 @@ export function WizardProgress({ currentStep }: WizardProgressProps) {
             <div className="flex flex-col items-center">
               <div
                 className={`
-                  w-10 h-10 rounded-full flex items-center justify-center text-sm font-semibold transition-all
+                  w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-sm font-semibold transition-all
                   ${isCompleted
                     ? 'bg-emerald-500 text-white'
                     : isActive
@@ -35,23 +35,28 @@ export function WizardProgress({ currentStep }: WizardProgressProps) {
                 style={isActive ? { backgroundColor: '#1e3a5f' } : undefined}
               >
                 {isCompleted ? (
-                  <Check className="w-5 h-5" />
+                  <Check className="w-4 h-4 sm:w-5 sm:h-5" />
                 ) : (
                   <span>{step.number}</span>
                 )}
               </div>
               <span
-                className={`mt-2 text-xs font-medium whitespace-nowrap ${
+                className={`hidden sm:block mt-2 text-xs font-medium whitespace-nowrap ${
                   isActive ? 'text-blue-900' : isCompleted ? 'text-emerald-600' : 'text-gray-400'
                 }`}
               >
                 {step.label}
               </span>
+              {isActive && (
+                <span className="sm:hidden mt-1 text-xs font-medium text-blue-900 whitespace-nowrap">
+                  {step.label}
+                </span>
+              )}
             </div>
 
             {index < steps.length - 1 && (
               <div
-                className={`w-16 sm:w-24 h-0.5 mx-2 mb-5 transition-all ${
+                className={`flex-1 h-0.5 mx-2 sm:w-24 transition-all ${
                   currentStep > step.number ? 'bg-emerald-500' : 'bg-gray-200'
                 }`}
               />

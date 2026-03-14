@@ -43,7 +43,7 @@ export function HistoricoTab({ atendimentos }: HistoricoTabProps) {
         return (
           <div
             key={atd.id}
-            className="bg-white rounded-2xl border border-gray-100 shadow-sm px-6 py-4 flex items-start gap-4"
+            className="bg-white rounded-2xl border border-gray-100 shadow-sm px-4 sm:px-6 py-4 flex items-start gap-4"
           >
             {/* Date column */}
             <div className="shrink-0 w-14 flex flex-col items-center bg-[#0f2744]/5 rounded-xl py-2 px-1 text-center">

@@ -108,11 +108,11 @@ export function ProcedimentoForm({ formState, onUpdate, onNext, onPrev }: Proced
         </div>
       </div>
 
-      <div className="flex justify-between pt-2">
-        <Button type="button" variant="outline" onClick={onPrev}>
+      <div className="flex flex-col-reverse sm:flex-row sm:justify-between gap-3 pt-2">
+        <Button type="button" variant="outline" onClick={onPrev} className="w-full sm:w-auto">
           Voltar
         </Button>
-        <Button type="submit" className="px-8" style={{ backgroundColor: '#1e3a5f' }}>
+        <Button type="submit" className="w-full sm:w-auto px-8" style={{ backgroundColor: '#1e3a5f' }}>
           Próximo
         </Button>
       </div>

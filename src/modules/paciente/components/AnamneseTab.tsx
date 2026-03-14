@@ -76,14 +76,14 @@ export function AnamneseTab({ atendimentos, perguntas }: AnamneseTabProps) {
 
         return (
           <div key={cat} className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
-            <div className="px-6 py-4 border-b border-gray-50 bg-gray-50/50">
+            <div className="px-4 sm:px-6 py-4 border-b border-gray-50 bg-gray-50/50">
               <h3 className="text-sm font-semibold text-[#0f2744] uppercase tracking-wide">
                 {categoriaTitles[cat]}
               </h3>
             </div>
 
             {cat === 'avaliacao_grid' ? (
-              <div className="p-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
+              <div className="p-4 sm:p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 {cats.map(p => {
                   const resposta = respostasMap.get(p.id)
                   if (resposta === undefined) return null
@@ -109,7 +109,7 @@ export function AnamneseTab({ atendimentos, perguntas }: AnamneseTabProps) {
                   if (resposta === undefined) return null
 
                   return (
-                    <div key={p.id} className="px-6 py-4 flex items-start justify-between gap-4">
+                    <div key={p.id} className="px-4 sm:px-6 py-4 flex items-start justify-between gap-4">
                       <span className="text-sm text-gray-700 flex-1">{p.pergunta}</span>
                       <div className="flex flex-col items-end gap-1 shrink-0">
                         {(p.tipo === 'boolean' || p.tipo === 'boolean_com_especifique') && (
@@ -141,7 +141,7 @@ export function AnamneseTab({ atendimentos, perguntas }: AnamneseTabProps) {
       })}
 
       {latest.notas && (
-        <div className="bg-amber-50 border border-amber-100 rounded-2xl px-6 py-4">
+        <div className="bg-amber-50 border border-amber-100 rounded-2xl px-4 sm:px-6 py-4">
           <p className="text-xs font-semibold text-amber-700 uppercase tracking-wide mb-2">Notas do Atendimento</p>
           <p className="text-sm text-amber-900">{latest.notas}</p>
         </div>

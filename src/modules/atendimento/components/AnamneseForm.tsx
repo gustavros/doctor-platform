@@ -61,7 +61,7 @@ export function AnamneseForm({ formState, onUpdate, onNext, onPrev }: AnamneseFo
           <h3 className="text-sm font-semibold text-gray-700 uppercase tracking-wide">Avaliação Principal</h3>
           <p className="text-xs text-gray-400 mt-0.5">Marque Sim ou Não e especifique quando necessário</p>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-gray-100">
+        <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-gray-100">
           {avaliacaoPrincipal.map((pergunta, idx) => {
             const isSimSelected = watchedRespostas?.[pergunta.id] === 'true'
             const isEven = idx % 2 === 0
@@ -124,7 +124,7 @@ export function AnamneseForm({ formState, onUpdate, onNext, onPrev }: AnamneseFo
           <h3 className="text-sm font-semibold text-gray-700 uppercase tracking-wide">Condições de Saúde</h3>
           <p className="text-xs text-gray-400 mt-0.5">Marque Sim ou Não para cada condição</p>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-0 divide-y divide-gray-100">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-0 divide-y divide-gray-100">
           {avaliacaoGrid.map((pergunta) => (
             <div key={pergunta.id} className="p-3 border-r border-gray-100 last:border-r-0">
               <p className="text-xs font-medium text-gray-700 mb-1.5">{pergunta.pergunta}</p>
@@ -241,11 +241,11 @@ export function AnamneseForm({ formState, onUpdate, onNext, onPrev }: AnamneseFo
         </div>
       </section>
 
-      <div className="flex justify-between pt-2">
-        <Button type="button" variant="outline" onClick={onPrev}>
+      <div className="flex flex-col-reverse sm:flex-row sm:justify-between gap-3 pt-2">
+        <Button type="button" variant="outline" onClick={onPrev} className="w-full sm:w-auto">
           Voltar
         </Button>
-        <Button type="submit" className="px-8" style={{ backgroundColor: '#1e3a5f' }}>
+        <Button type="submit" className="w-full sm:w-auto px-8" style={{ backgroundColor: '#1e3a5f' }}>
           Próximo
         </Button>
       </div>

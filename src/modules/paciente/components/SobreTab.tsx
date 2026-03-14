@@ -42,7 +42,7 @@ export function SobreTab({ paciente }: SobreTabProps) {
         <div className="px-6 py-4 border-b border-gray-50 bg-gray-50/50">
           <h3 className="text-sm font-semibold text-[#0f2744] uppercase tracking-wide">Dados Pessoais</h3>
         </div>
-        <div className="px-6">
+        <div className="px-4 sm:px-6">
           <InfoRow label="CPF" value={paciente.cpf} />
           <InfoRow label="Data de Nascimento" value={dataNasc} />
           <InfoRow label="Idade" value={`${idade} anos`} />
@@ -56,10 +56,10 @@ export function SobreTab({ paciente }: SobreTabProps) {
       {/* Sobre */}
       {paciente.sobre && (
         <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
-          <div className="px-6 py-4 border-b border-gray-50 bg-gray-50/50">
+          <div className="px-4 sm:px-6 py-4 border-b border-gray-50 bg-gray-50/50">
             <h3 className="text-sm font-semibold text-[#0f2744] uppercase tracking-wide">Sobre</h3>
           </div>
-          <div className="px-6 py-4">
+          <div className="px-4 sm:px-6 py-4">
             <p className="text-sm text-gray-700 leading-relaxed">{paciente.sobre}</p>
           </div>
         </div>

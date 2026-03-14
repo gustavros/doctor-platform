@@ -81,7 +81,7 @@ export function AgendaPage() {
                   <p className="text-xs mt-1">Selecione outro dia no calendário</p>
                 </div>
               ) : (
-                <ScrollArea className="h-[520px] px-4 pb-4">
+                <ScrollArea className="max-h-[60vh] md:max-h-[520px] px-4 pb-4">
                   <div className="space-y-3 pt-1">
                     {agendamentosDoDia.map((ag) => {
                       const paciente = getPaciente(ag.pacienteId)
@@ -92,50 +92,33 @@ export function AgendaPage() {
                       const initials = paciente.nome.split(' ').map((n) => n[0]).slice(0, 2).join('')
 
                       return (
-                        <div
-                          key={ag.id}
-                          className="flex items-center gap-4 p-4 bg-white rounded-xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow"
-                        >
-                          <Avatar className="h-11 w-11 flex-shrink-0">
-                            <AvatarImage src={paciente.foto} alt={paciente.nome} />
-                            <AvatarFallback className="bg-emerald-500 text-white font-semibold text-sm">
-                              {initials}
-                            </AvatarFallback>
-                          </Avatar>
-
-                          <div className="flex-1 min-w-0">
-                            <div className="flex items-center gap-2 flex-wrap">
-                              <p className="text-sm font-semibold text-slate-800 truncate">{paciente.nome}</p>
-                              <Badge variant="outline" className="text-xs font-medium">
-                                {tipoLabel}
-                              </Badge>
-                            </div>
-                            <div className="flex items-center gap-2 mt-1 flex-wrap">
-                              <span className="text-xs text-slate-500">{ag.horaInicio} — {ag.horaFim}</span>
-                              <span
-                                className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium border ${status.className}`}
-                              >
-                                {status.label}
-                              </span>
+                        <div key={ag.id} className="p-4 bg-white rounded-xl border border-slate-100 shadow-sm sm:flex sm:items-center">
+                          <div className="flex items-center gap-3">
+                            <Avatar className="h-10 w-10 flex-shrink-0">
+                              <AvatarImage src={paciente.foto} alt={paciente.nome} />
+                              <AvatarFallback className="bg-emerald-500 text-white font-semibold text-sm">
+                                {initials}
+                              </AvatarFallback>
+                            </Avatar>
+                            <div className="flex-1 min-w-0">
+                              <div className="flex items-center gap-2 flex-wrap">
+                                <p className="text-sm font-semibold text-slate-800">{paciente.nome}</p>
+                                <Badge variant="outline" className="text-xs">{tipoLabel}</Badge>
+                              </div>
+                              <div className="flex items-center gap-2 mt-0.5 flex-wrap">
+                                <span className="text-xs text-slate-500">{ag.horaInicio} — {ag.horaFim}</span>
+                                <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium border ${status.className}`}>
+                                  {status.label}
+                                </span>
+                              </div>
                             </div>
                           </div>
-
-                          <div className="flex items-center gap-2 flex-shrink-0">
-                            <Button
-                              size="sm"
-                              className="bg-slate-900 hover:bg-slate-800 text-white text-xs h-8"
-                              onClick={() => navigate(`/atendimento/${ag.id}`)}
-                            >
-                              Iniciar
-                            </Button>
-                            <Button
-                              size="sm"
-                              variant="outline"
-                              className="text-xs h-8"
-                              onClick={() => navigate(`/paciente/${paciente.id}`)}
-                            >
-                              Perfil
-                            </Button>
+                          {/* Buttons: full width on mobile, inline on sm+ */}
+                          <div className="flex gap-2 mt-3 sm:mt-0 sm:ml-auto sm:flex-shrink-0">
+                            <Button size="sm" className="flex-1 sm:flex-none bg-slate-900 hover:bg-slate-800 text-white text-xs h-8"
+                              onClick={() => navigate(`/atendimento/${ag.id}`)}>Iniciar</Button>
+                            <Button size="sm" variant="outline" className="flex-1 sm:flex-none text-xs h-8"
+                              onClick={() => navigate(`/paciente/${paciente.id}`)}>Perfil</Button>
                           </div>
                         </div>
                       )

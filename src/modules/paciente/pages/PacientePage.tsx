@@ -27,7 +27,7 @@ function getInitials(nome: string): string {
 function SkeletonHero() {
   return (
     <div className="animate-pulse">
-      <div className="bg-[#0f2744] px-8 py-10">
+      <div className="bg-[#0f2744] px-4 sm:px-8 py-10">
         <div className="max-w-4xl mx-auto flex items-center gap-6">
           <div className="w-24 h-24 rounded-full bg-white/20" />
           <div className="flex-1 space-y-3">
@@ -36,7 +36,7 @@ function SkeletonHero() {
           </div>
         </div>
       </div>
-      <div className="max-w-4xl mx-auto px-8 py-8 space-y-4">
+      <div className="max-w-4xl mx-auto px-4 sm:px-8 py-8 space-y-4">
         <div className="h-10 bg-gray-200 rounded-xl w-80" />
         <div className="h-40 bg-gray-100 rounded-2xl" />
       </div>
@@ -64,11 +64,11 @@ export function PacientePage() {
           <div className="absolute bottom-0 left-1/4 w-64 h-64 rounded-full bg-emerald-400" />
         </div>
 
-        <div className="relative px-8 py-8">
+        <div className="relative px-4 py-6 sm:px-8 sm:py-8">
           {/* Back button */}
           <button
             onClick={() => navigate(-1)}
-            className="flex items-center gap-2 text-white/70 hover:text-white transition-colors text-sm mb-6 group"
+            className="flex items-center gap-2 text-white/70 hover:text-white transition-colors text-sm mb-4 sm:mb-6 group"
           >
             <svg
               className="w-4 h-4 transition-transform group-hover:-translate-x-0.5"
@@ -81,8 +81,8 @@ export function PacientePage() {
             Voltar
           </button>
 
-          <div className="max-w-4xl mx-auto flex items-center gap-6">
-            <Avatar className="w-24 h-24 border-4 border-white/20 shadow-2xl shrink-0">
+          <div className="max-w-4xl mx-auto flex items-center gap-4 sm:gap-6">
+            <Avatar className="w-16 h-16 sm:w-24 sm:h-24 border-2 sm:border-4 border-white/20 shadow-2xl shrink-0">
               <AvatarImage src={paciente.foto} alt={paciente.nome} />
               <AvatarFallback className="text-2xl font-bold bg-emerald-600 text-white">
                 {getInitials(paciente.nome)}
@@ -91,13 +91,13 @@ export function PacientePage() {
 
             <div className="flex-1 min-w-0">
               <h1
-                className="text-3xl font-semibold text-white leading-tight"
+                className="text-xl sm:text-3xl font-semibold text-white leading-tight"
                 style={{ fontFamily: 'Fraunces, serif' }}
               >
                 {paciente.nome}
               </h1>
 
-              <div className="flex flex-wrap items-center gap-3 mt-3">
+              <div className="flex flex-wrap items-center gap-3 mt-2 sm:mt-3">
                 <span className="text-white/70 text-sm">{idade} anos</span>
 
                 <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-red-500/20 text-red-200 border border-red-400/30">
@@ -123,24 +123,24 @@ export function PacientePage() {
       </div>
 
       {/* Tabs */}
-      <div className="max-w-4xl mx-auto px-8 py-8">
+      <div className="max-w-4xl mx-auto px-4 py-6 sm:px-8 sm:py-8">
         <Tabs defaultValue="anamnese">
-          <TabsList className="mb-6 bg-white border border-gray-200 p-1 rounded-xl shadow-sm">
+          <TabsList className="mb-6 bg-white border border-gray-200 p-1 rounded-xl shadow-sm w-full sm:w-auto">
             <TabsTrigger
               value="anamnese"
-              className="rounded-lg data-[state=active]:bg-[#0f2744] data-[state=active]:text-white text-gray-600 font-medium"
+              className="flex-1 sm:flex-none rounded-lg data-[state=active]:bg-[#0f2744] data-[state=active]:text-white text-gray-600 font-medium"
             >
               Anamnese
             </TabsTrigger>
             <TabsTrigger
               value="historico"
-              className="rounded-lg data-[state=active]:bg-[#0f2744] data-[state=active]:text-white text-gray-600 font-medium"
+              className="flex-1 sm:flex-none rounded-lg data-[state=active]:bg-[#0f2744] data-[state=active]:text-white text-gray-600 font-medium"
             >
               Histórico
             </TabsTrigger>
             <TabsTrigger
               value="sobre"
-              className="rounded-lg data-[state=active]:bg-[#0f2744] data-[state=active]:text-white text-gray-600 font-medium"
+              className="flex-1 sm:flex-none rounded-lg data-[state=active]:bg-[#0f2744] data-[state=active]:text-white text-gray-600 font-medium"
             >
               Sobre
             </TabsTrigger>

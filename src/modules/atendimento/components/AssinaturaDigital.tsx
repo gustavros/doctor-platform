@@ -85,14 +85,15 @@ export function AssinaturaDigital({ onSign, onNext, onPrev, currentSignature }: 
           </div>
 
           <div className="bg-white p-4">
-            <div className="border-2 border-dashed border-gray-200 rounded-lg overflow-hidden">
+            <div className="w-full max-w-lg mx-auto border-2 border-dashed border-gray-200 rounded-lg overflow-hidden">
               <SignatureCanvas
                 ref={sigRef}
                 penColor="#1e3a5f"
                 canvasProps={{
                   width: 600,
-                  height: 200,
-                  className: 'w-full h-48 cursor-crosshair',
+                  height: 180,
+                  className: 'w-full cursor-crosshair',
+                  style: { width: '100%', height: '180px' },
                 }}
                 onEnd={handleEndStroke}
               />
