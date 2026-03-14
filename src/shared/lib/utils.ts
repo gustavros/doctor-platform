@@ -10,19 +10,19 @@ export function formatDate(dateStr: string): string {
   return `${day}/${month}/${year}`
 }
 
-export function calcularIdade(dataNascimento: string): number {
-  const hoje = new Date()
-  const nascimento = new Date(dataNascimento)
-  let idade = hoje.getFullYear() - nascimento.getFullYear()
-  const mesAtual = hoje.getMonth()
-  const mesNascimento = nascimento.getMonth()
+export function calcularIdade(birthDate: string): number {
+  const today = new Date()
+  const birth = new Date(birthDate)
+  let age = today.getFullYear() - birth.getFullYear()
+  const currentMonth = today.getMonth()
+  const birthMonth = birth.getMonth()
   if (
-    mesAtual < mesNascimento ||
-    (mesAtual === mesNascimento && hoje.getDate() < nascimento.getDate())
+    currentMonth < birthMonth ||
+    (currentMonth === birthMonth && today.getDate() < birth.getDate())
   ) {
-    idade--
+    age--
   }
-  return idade
+  return age
 }
 
 export function formatHora(hora: string): string {

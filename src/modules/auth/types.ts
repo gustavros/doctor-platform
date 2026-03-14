@@ -4,9 +4,9 @@ export interface LoginFormData {
 }
 
 export interface RegisterFormData {
-  nome: string
+  name: string
   crm: string
-  especialidade: string
+  specialty: string
   email: string
   password: string
   confirmPassword: string
@@ -14,9 +14,9 @@ export interface RegisterFormData {
 
 export interface AuthUser {
   id: string
-  nome: string
+  name: string
   crm: string
-  especialidade: string
+  specialty: string
   email: string
-  foto: string
+  photo: string
 }

@@ -1,6 +1,6 @@
 import { QueryClientProvider } from '@tanstack/react-query'
 import { Toaster } from '@/components/ui/sonner'
-import { queryClient } from '@/shared/lib/queryClient'
+import { queryClient } from '@/shared/lib/query-client'
 
 interface Props {
   children: React.ReactNode

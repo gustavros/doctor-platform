@@ -1,5 +1,2 @@
-import { AtendimentoWizard } from '../components/AtendimentoWizard'
-
-export function AtendimentoPage() {
-  return <AtendimentoWizard />
-}
+// Deprecated: use appointment-page.tsx instead
+export { AppointmentPage as AtendimentoPage } from './appointment-page'

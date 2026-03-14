@@ -1,75 +1,75 @@
-export type Especialidade = 'Clínica Geral' | 'Cardiologia' | 'Dermatologia' | 'Ortopedia' | 'Neurologia'
+export type Specialty = 'Clínica Geral' | 'Cardiologia' | 'Dermatologia' | 'Ortopedia' | 'Neurologia'
 
-export interface Paciente {
+export interface Patient {
   id: string
-  nome: string
-  foto: string
-  dataNascimento: string
-  telefone: string
+  name: string
+  photo: string
+  birthDate: string
+  phone: string
   email: string
   cpf: string
-  plano: string
-  sobre: string
+  healthPlan: string
+  about: string
   bloodType: string
-  alergias: string[]
+  allergies: string[]
 }
 
-export type StatusAgendamento = 'agendado' | 'confirmado' | 'em_atendimento' | 'concluido' | 'cancelado'
-export type TipoAtendimento = 'consulta' | 'retorno' | 'procedimento'
+export type AppointmentStatus = 'agendado' | 'confirmado' | 'em_atendimento' | 'concluido' | 'cancelado'
+export type AppointmentType = 'consulta' | 'retorno' | 'procedimento'
 
-export interface Agendamento {
+export interface Appointment {
   id: string
-  pacienteId: string
+  patientId: string
   data: string
-  horaInicio: string
-  horaFim: string
-  status: StatusAgendamento
-  tipo: TipoAtendimento
-  observacoes?: string
+  startTime: string
+  endTime: string
+  status: AppointmentStatus
+  type: AppointmentType
+  notes?: string
 }
 
-export type CategoriaPergunta = 'identificacao' | 'avaliacao_principal' | 'avaliacao_grid' | 'geral' | 'tipo_sanguineo'
+export type QuestionCategory = 'identificacao' | 'avaliacao_principal' | 'avaliacao_grid' | 'geral' | 'tipo_sanguineo'
 
-export interface AnamnesePergunta {
+export interface AnamnesisQuestion {
   id: string
-  pergunta: string
+  question: string
   tipo: 'text' | 'select' | 'boolean' | 'boolean_com_especifique' | 'scale'
-  opcoes?: string[]
-  categoria: CategoriaPergunta
-  temEspecifique?: boolean  // if boolean_com_especifique, show a text field when answer is Sim
+  options?: string[]
+  category: QuestionCategory
+  hasSpecify?: boolean  // if boolean_com_especifique, show a text field when answer is Sim
 }
 
-export interface AnamneseResposta {
-  perguntaId: string
-  resposta: string | boolean | number
+export interface AnamnesisAnswer {
+  questionId: string
+  answer: string | boolean | number
 }
 
-export interface Atendimento {
+export interface MedicalVisit {
   id: string
-  agendamentoId: string
-  pacienteId: string
+  appointmentId: string
+  patientId: string
   dataAtendimento: string
   tipo: 'anamnese' | 'procedimento'
-  anamneseRespostas?: AnamneseResposta[]
-  procedimento?: {
+  anamnesisAnswers?: AnamnesisAnswer[]
+  procedure?: {
     nome: string
     descricao: string
     materiais?: string
   }
-  notas: string
-  assinatura?: string
+  notes: string
+  signature?: string
   feedback?: {
-    nota: number
-    comentario?: string
+    score: number
+    comment?: string
   }
   status: 'em_andamento' | 'concluido'
 }
 
-export interface Medico {
+export interface Doctor {
   id: string
-  nome: string
+  name: string
   crm: string
-  especialidade: Especialidade
-  foto: string
+  specialty: Specialty
+  photo: string
   email: string
 }
