@@ -28,12 +28,15 @@ export interface Agendamento {
   observacoes?: string
 }
 
+export type CategoriaPergunta = 'identificacao' | 'avaliacao_principal' | 'avaliacao_grid' | 'geral' | 'tipo_sanguineo'
+
 export interface AnamnesePergunta {
   id: string
   pergunta: string
-  tipo: 'text' | 'select' | 'boolean' | 'scale'
+  tipo: 'text' | 'select' | 'boolean' | 'boolean_com_especifique' | 'scale'
   opcoes?: string[]
-  categoria: 'historico' | 'sintomas' | 'habitos' | 'medicamentos'
+  categoria: CategoriaPergunta
+  temEspecifique?: boolean  // if boolean_com_especifique, show a text field when answer is Sim
 }
 
 export interface AnamneseResposta {
