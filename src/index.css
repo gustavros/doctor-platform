@@ -64,6 +64,20 @@ body {
 /* Selection color */
 ::selection { background: #10b98133; }
 
+/* Calendar appointment dots */
+.has-appointment { position: relative; }
+.has-appointment::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #10b981;
+}
+
 @layer base {
   :root {
     --background: oklch(1 0 0);

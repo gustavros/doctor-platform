@@ -1,124 +1,152 @@
 import { useState } from 'react'
-import { useCalendarApp, ScheduleXCalendar } from '@schedule-x/react'
-import { createViewWeek, createViewMonthGrid } from '@schedule-x/calendar'
-import '@schedule-x/theme-default/dist/index.css'
+import { useNavigate } from 'react-router-dom'
+import { format } from 'date-fns'
+import { ptBR } from 'date-fns/locale'
 import { useAgenda } from '../hooks/useAgenda'
-import { AppointmentPopup } from '../components/AppointmentPopup'
-import type { Agendamento } from '@/shared/types'
-import type { CalendarView } from '../types'
+import { Calendar } from '@/components/ui/calendar'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { ScrollArea } from '@/components/ui/scroll-area'
+import { CalendarDays } from 'lucide-react'
 
-const statusColors: Record<string, { colorName: string; lightColors: { main: string; container: string; onContainer: string } }> = {
-  agendado: {
-    colorName: 'agendado',
-    lightColors: { main: '#3b82f6', container: '#dbeafe', onContainer: '#1e40af' },
-  },
-  confirmado: {
-    colorName: 'confirmado',
-    lightColors: { main: '#10b981', container: '#d1fae5', onContainer: '#065f46' },
-  },
-  em_atendimento: {
-    colorName: 'em_atendimento',
-    lightColors: { main: '#f59e0b', container: '#fef3c7', onContainer: '#92400e' },
-  },
-  concluido: {
-    colorName: 'concluido',
-    lightColors: { main: '#9ca3af', container: '#f3f4f6', onContainer: '#374151' },
-  },
-  cancelado: {
-    colorName: 'cancelado',
-    lightColors: { main: '#ef4444', container: '#fee2e2', onContainer: '#991b1b' },
-  },
+const statusConfig: Record<string, { label: string; className: string }> = {
+  agendado: { label: 'Agendado', className: 'bg-blue-100 text-blue-700 border-blue-200' },
+  confirmado: { label: 'Confirmado', className: 'bg-emerald-100 text-emerald-700 border-emerald-200' },
+  em_atendimento: { label: 'Em Atendimento', className: 'bg-amber-100 text-amber-700 border-amber-200' },
+  concluido: { label: 'Concluído', className: 'bg-gray-100 text-gray-600 border-gray-200' },
+  cancelado: { label: 'Cancelado', className: 'bg-red-100 text-red-600 border-red-200' },
+}
+
+const tipoConfig: Record<string, string> = {
+  consulta: 'Consulta',
+  retorno: 'Retorno',
+  procedimento: 'Procedimento',
 }
 
 export function AgendaPage() {
   const { agendamentos, getPaciente } = useAgenda()
-  const [_view] = useState<CalendarView>('week')
-  const [selectedAgendamento, setSelectedAgendamento] = useState<Agendamento | null>(null)
-  const [popupOpen, setPopupOpen] = useState(false)
+  const navigate = useNavigate()
+  const [selectedDate, setSelectedDate] = useState<Date>(new Date('2026-03-14'))
 
-  const events = agendamentos.map(ag => ({
-    id: ag.id,
-    title: getPaciente(ag.pacienteId)?.nome ?? 'Paciente',
-    start: `${ag.data} ${ag.horaInicio}`,
-    end: `${ag.data} ${ag.horaFim}`,
-    calendarId: ag.status,
-  }))
-
-  const calendars = Object.fromEntries(
-    Object.entries(statusColors).map(([key, val]) => [key, val])
+  // Days that have appointments (for calendar dots)
+  const daysWithAppointments = agendamentos.map(
+    (ag) => new Date(ag.data + 'T12:00:00')
   )
 
-  const calendar = useCalendarApp({
-    views: [createViewWeek(), createViewMonthGrid()],
-    events,
-    selectedDate: '2026-03-14',
-    calendars,
-    callbacks: {
-      onEventClick: (event) => {
-        const ag = agendamentos.find(a => a.id === event.id)
-        if (ag) {
-          setSelectedAgendamento(ag)
-          setPopupOpen(true)
-        }
-      },
-    },
-  })
+  // Filter appointments for selected day
+  const agendamentosDoDia = agendamentos.filter(
+    (ag) => ag.data === format(selectedDate, 'yyyy-MM-dd')
+  )
 
-  const selectedPaciente = selectedAgendamento
-    ? getPaciente(selectedAgendamento.pacienteId) ?? null
-    : null
+  const formattedDate = format(selectedDate, "EEEE, d 'de' MMMM 'de' yyyy", { locale: ptBR })
 
   return (
-    <div className="h-full flex flex-col bg-[#faf9f7]">
-      {/* Page header */}
-      <div className="px-8 py-6 border-b border-gray-200 bg-white flex items-center justify-between">
-        <div>
-          <h1
-            className="text-2xl font-semibold text-[#0f2744]"
-            style={{ fontFamily: 'Fraunces, serif' }}
-          >
-            Agenda
-          </h1>
-          <p className="text-sm text-gray-500 mt-0.5">
-            {new Date('2026-03-14').toLocaleDateString('pt-BR', {
-              weekday: 'long',
-              year: 'numeric',
-              month: 'long',
-              day: 'numeric',
-            })}
-          </p>
-        </div>
-
-        {/* Status legend */}
-        <div className="flex items-center gap-4 text-xs text-gray-500">
-          {Object.entries(statusColors).map(([key, val]) => (
-            <div key={key} className="flex items-center gap-1.5">
-              <span
-                className="inline-block w-2.5 h-2.5 rounded-full"
-                style={{ backgroundColor: val.lightColors.main }}
+    <div className="p-4 md:p-6 bg-slate-50 min-h-full">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        {/* Left: Calendar */}
+        <div className="lg:col-span-1">
+          <Card>
+            <CardHeader className="pb-2">
+              <CardTitle className="text-base font-semibold text-slate-800">Calendário</CardTitle>
+            </CardHeader>
+            <CardContent className="flex justify-center">
+              <Calendar
+                mode="single"
+                selected={selectedDate}
+                onSelect={(date) => date && setSelectedDate(date)}
+                modifiers={{ hasAppointment: daysWithAppointments }}
+                modifiersClassNames={{ hasAppointment: 'has-appointment' }}
+                locale={ptBR}
+                className="rounded-md border-0"
               />
-              <span className="capitalize">
-                {key === 'em_atendimento' ? 'Em Atendimento' : key.charAt(0).toUpperCase() + key.slice(1)}
-              </span>
-            </div>
-          ))}
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Right: Appointment list */}
+        <div className="lg:col-span-2">
+          <Card className="h-full">
+            <CardHeader className="pb-3">
+              <CardTitle className="text-base font-semibold text-slate-800 capitalize">
+                Agendamentos — {formattedDate}
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="p-0">
+              {agendamentosDoDia.length === 0 ? (
+                <div className="flex flex-col items-center justify-center py-16 text-slate-400">
+                  <CalendarDays size={40} className="mb-3 opacity-40" />
+                  <p className="text-sm font-medium">Nenhum agendamento neste dia</p>
+                  <p className="text-xs mt-1">Selecione outro dia no calendário</p>
+                </div>
+              ) : (
+                <ScrollArea className="h-[520px] px-4 pb-4">
+                  <div className="space-y-3 pt-1">
+                    {agendamentosDoDia.map((ag) => {
+                      const paciente = getPaciente(ag.pacienteId)
+                      if (!paciente) return null
+
+                      const status = statusConfig[ag.status] ?? { label: ag.status, className: 'bg-gray-100 text-gray-600 border-gray-200' }
+                      const tipoLabel = tipoConfig[ag.tipo] ?? ag.tipo
+                      const initials = paciente.nome.split(' ').map((n) => n[0]).slice(0, 2).join('')
+
+                      return (
+                        <div
+                          key={ag.id}
+                          className="flex items-center gap-4 p-4 bg-white rounded-xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow"
+                        >
+                          <Avatar className="h-11 w-11 flex-shrink-0">
+                            <AvatarImage src={paciente.foto} alt={paciente.nome} />
+                            <AvatarFallback className="bg-emerald-500 text-white font-semibold text-sm">
+                              {initials}
+                            </AvatarFallback>
+                          </Avatar>
+
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-center gap-2 flex-wrap">
+                              <p className="text-sm font-semibold text-slate-800 truncate">{paciente.nome}</p>
+                              <Badge variant="outline" className="text-xs font-medium">
+                                {tipoLabel}
+                              </Badge>
+                            </div>
+                            <div className="flex items-center gap-2 mt-1 flex-wrap">
+                              <span className="text-xs text-slate-500">{ag.horaInicio} — {ag.horaFim}</span>
+                              <span
+                                className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium border ${status.className}`}
+                              >
+                                {status.label}
+                              </span>
+                            </div>
+                          </div>
+
+                          <div className="flex items-center gap-2 flex-shrink-0">
+                            <Button
+                              size="sm"
+                              className="bg-slate-900 hover:bg-slate-800 text-white text-xs h-8"
+                              onClick={() => navigate(`/atendimento/${ag.id}`)}
+                            >
+                              Iniciar
+                            </Button>
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              className="text-xs h-8"
+                              onClick={() => navigate(`/paciente/${paciente.id}`)}
+                            >
+                              Perfil
+                            </Button>
+                          </div>
+                        </div>
+                      )
+                    })}
+                  </div>
+                </ScrollArea>
+              )}
+            </CardContent>
+          </Card>
         </div>
       </div>
-
-      {/* Calendar */}
-      <div className="flex-1 overflow-auto p-6">
-        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden h-full min-h-[600px]">
-          <ScheduleXCalendar calendarApp={calendar} />
-        </div>
-      </div>
-
-      {/* Appointment Popup */}
-      <AppointmentPopup
-        agendamento={selectedAgendamento}
-        paciente={selectedPaciente}
-        open={popupOpen}
-        onClose={() => setPopupOpen(false)}
-      />
     </div>
   )
 }
